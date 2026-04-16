@@ -1,0 +1,65 @@
+ACI stands for Application centric Infrastructure.
+
+ACI is Cisco's approach towards Software defined network.
+
+ACI uses Nexus 9000 series switches.
+
+There are two modes of devices - NXOS & ACI Mode. 
+
+In NXOS mode, device will be managed individually, whereas in ACI mode, switch will be managed using APIC.
+
+These NXOS and ACI modes are mutually exclusive i.e. switching between the mode require deleting of complete configuration. 
+
+We will use a centralized server named APIC to configure, operate and manage the ACI environment.
+
+APIC stands for Application Policy Infrastructure Controller.
+
+Using APIC we will create policy which will be auto-pushed to all devices in fabric.
+
+Using SDN, we decouple the Control plane from the data plane and thereafter, this control plane is centralized in APIC.
+
+We use 2-Tier architecture in ACI whereas in traditional switching, we use 3-tier cisco hierarchical model.
+
+In 2 Tier architecture (CLOS Architecture), we use two types of models - Spine & Leaf.
+
+Spine means your core/distribution whereas leaf means your access switch where you connect your servers/switches.
+
+APIC is also connected to Leaf Switch. Cisco recommends having minimum 3 APIC servers in odd numbers 3,5,7.
+
+If one APIC goes down, then other APICs can be used.
+
+If all APICs go down, there will be no negative impact or outage in the environment because policy is already received by the fabric switches and APIC does not sit in the forwarding plane.
+
+Spine does not connect to other Spines. Leaf does not connect to other Leaf switches.
+
+Spine connects only to Leaf switches. Leaf connects to all Spine switches. Therefore, two tier architecture is very consistent.
+
+Not all model of nexus 9000 are capable of spines or leaf switches, refer the cisco documentation.
+
+Only one spine will be involved from source to destination.
+
+Adding a device in ACI fabric is very easy, simply add the device. eg. add leaf and connect to all spines whereas policy will automatically get pushed. It was not very easy in 3-Tier architecture.
+
+We mainly use GUI mode in APIC controller, however, CLI is also an option.
+
+STP ( Spanning-tree ) is not used in ACI because STP blocks one of the links due to it's behavior.
+
+ACI uses ECMP ( Equal cost multi-pathing ) because between two Leaf switches , Spine is the only hop and when Cost is same that traffic will be load balanced.
+
+ACI is a layer 3 fabric, we use IS-IS routing protocol to build the routing table.
+
+VXLAN is used for building Overlay Network.
+
+Every network in ACI is a Host Based i.e. /32.
+
+LLDP is the protocol for discovering the switches at Layer 2.
+
+DHCP is used for allocating IPs to each switches by APIC.
+
+In ACI, we follow Whitelisting model, by default everything is blocked unless we allow it. It is very  good from the security point of view.
+
+In ACI, everything we configure is stored in the form of objects and policies which can be accessed using Cisco API.
+
+Configuration is stored in XML or JSON format, these can be configured using APIs as well.
+
+Please give appropriate star rating and feedback to this course on the basis of experience till now.

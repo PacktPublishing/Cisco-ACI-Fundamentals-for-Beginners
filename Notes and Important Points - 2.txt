@@ -1,0 +1,27 @@
+Nexus ACI hardware comes in 9000 series - 9500 & 9300 Series.
+Nexus 9500 series switches are designed as Modular ( module based line cards) and used for Spine Switches.
+Nexus 9300 series switches are Fixed Module (single line card) mainly used for Leaf Switches.
+We should always check the cisco documentation before purchasing any hardware.
+There are some models which can work as both Spine & Leaf.
+Spine switches are more powerful and can handle more traffic compared to Leaf switches.
+Spine 9500 comes in three models - 9504, 9508 , 9516 with 2 Supervisor Slots, whereas in 95XX , XX stands for number of line cards + 2 Sup Slots e.g. 9508 has 8 slots of I/O line cards and 2 Supervisor slots. 
+These are 6 slots for fabric modules.
+Fabric modules are used for interconnecting line cards inside of the chassis.
+Remember, not all of the modules support both NXOS or ACI.
+N9K-X9464PX module supports only NX-OS.
+N9K-9736PQ module is only ACI Spine.
+N9K-X9736C-FX supports ACI Spine & NX-OS mode as well.
+
+These 9500 series switches provide upto 3.84Tbps Bandwidth per slot & all have ACI fabric mode support.
+Bandwidth per Chassis is 15 Tbps for 9504 , 30Tbps for 9508 & 60Tbps for 9516 respectively.
+All the 9500 series spine chassis support 10GE, 40GE, 100GE & 400 GE modules with support of 3 Fan trays.
+Nexus 9504 supports 4 power supplies. 
+Nexus 9508 supports 8 power supplies.
+Nexus 9516 supports 10 power supplies.
+Airflow for all chassis is Front to Back ( Port Side Intake).
+Cisco Nexus 9300 Non-Modular series supports three type of switches i.e. 9300 1/10/25 GE Switches, 9300 1/10G Base T Switches, 9300 40/100 GE & 9300 400GE Switches.
+Switch models like 93108TC-EX, 93180YC-EX, 93240YC-FX2 can only be ACI leaf and provide upto 100GE Interface speeds with support of NXOS mode.
+Nexus 9364C & 9332C switch modesl support only ACI Spine & NXOS mode (Leaf/spine).
+
+
+
